@@ -927,6 +927,8 @@ void LoadSettings(const std::string& path, dsr::RuntimeConfig* cfg) {
             } else if (!strcmp(key, "perf_hints")) {
                 cfg->perf_hints = v != 0;
                 have_perf_hints = true;
+            } else if (!strcmp(key, "perf_hint_target")) {
+                cfg->perf_hint_target = v < 50 ? 50 : v > 100 ? 100 : int(v);
             } else if (!strcmp(key, "pvr_safe")) {
                 cfg->pvr_safe = v != 0;
                 have_pvr_safe = true;
