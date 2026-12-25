@@ -5539,8 +5539,12 @@ private:
             profiler::RegisterCurrentThread("dsr-record");
             if (dsr::GetRuntime().config.fast_cores)
                 dsr::platform::PreferFastCores("recorder thread");  // also restored if the system resets it
-            else
-                KeepOffSlowCores();
+            else {
+                // fast_cores = 0: let the scheduler place the recorder on any core too. Held on the fast cores it
+                // waited for a free one during hitches (Snapdragon SM7635, Infinix X6878).
+                dsr::platform::UseAllCores();
+                LOGI(kTag, "recorder thread left to the scheduler on all CPUs (fast_cores = 0)");
+            }
             dsr::platform::PerfHintThread("recorder thread");
             // How long to wait awake for the next batch before sleeping: adapts to how often that wait pays off.
             // A fixed 250 us wait caught few batches (they come every ~0.8 ms on average, an AYN Thor log: 12600
