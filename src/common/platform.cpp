@@ -648,6 +648,8 @@ void PerfHintFrame(int64_t work_ns, int64_t target_ns) {
     if (!HintsOn() || work_ns <= 0 || target_ns <= 0) return;
     std::lock_guard<std::mutex> lk(g_hint_mutex);
     if (g_hint_failed || g_hint_tids.empty()) return;
+    // The system is told a shorter target than the real one (settings.txt perf_hint_target).
+    target_ns = target_ns * dsr::GetRuntime().config.perf_hint_target / 100;
     const PerfHintApi& api = HintApi();
     if (!api.ok) {
         g_hint_failed = true;
