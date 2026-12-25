@@ -5540,8 +5540,8 @@ private:
             if (dsr::GetRuntime().config.fast_cores)
                 dsr::platform::PreferFastCores("recorder thread");  // also restored if the system resets it
             else {
-                // fast_cores = 0: let the scheduler place the recorder on any core too. Held on the fast cores it
-                // waited for a free one during hitches (Snapdragon SM7635, Infinix X6878).
+                // fast_cores = 0: the scheduler places the recorder too. Held on the fast cores it waited for a free
+                // one during hitches (Infinix X6878, SM7635: ~11 ms median, ~8 ms left on all cores).
                 dsr::platform::UseAllCores();
                 LOGI(kTag, "recorder thread left to the scheduler on all CPUs (fast_cores = 0)");
             }
